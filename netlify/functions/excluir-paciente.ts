@@ -6,7 +6,7 @@ export default async (req: Request) => {
   if (falta) return erro(falta, 500)
 
   const user = await usuarioDoPedido(req)
-  if (!(await eTerapeuta(user))) return erro('Só a terapeuta pode excluir pacientes.', 403)
+  if (!(await eTerapeuta(user))) return erro('Só o acesso do painel pode excluir clientes.', 403)
 
   let corpo: { patient_id?: string }
   try {
@@ -16,7 +16,7 @@ export default async (req: Request) => {
   }
   const id = corpo.patient_id || ''
   const { data: paciente } = await admin.from('patients').select('id').eq('id', id).maybeSingle()
-  if (!paciente) return erro('Paciente não encontrada.', 404)
+  if (!paciente) return erro('Cliente não encontrada.', 404)
 
   // Apagar a conta apaga em cascata todos os dados da paciente
   const { error } = await admin.auth.admin.deleteUser(id)

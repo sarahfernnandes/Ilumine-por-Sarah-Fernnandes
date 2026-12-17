@@ -20,7 +20,7 @@ async function alertarSeNovo(config: Configuracoes, p: Paciente, tipo: 'sem_chec
   if (!criado) return
   log.push(`${tipo}: ${p.name}`)
   if (config[CHAVE_AVISO[tipo]]) {
-    await enviarPush({ corpo: textoDoAlerta(tipo, primeiroNome(p.name)), url: `/painel/paciente/${p.id}`, tag: `${tipo}-${p.id}` })
+    await enviarPush({ corpo: textoDoAlerta(tipo, primeiroNome(p.name)), url: `/painel/cliente/${p.id}`, tag: `${tipo}-${p.id}` })
   }
 }
 
@@ -81,7 +81,7 @@ export async function verificar(hoje = hojeSP()) {
   }
 
   if (segunda) {
-    const detalhe = linhasResumo.length ? linhasResumo.join('\n') : 'Nenhuma paciente ativa na semana.'
+    const detalhe = linhasResumo.length ? linhasResumo.join('\n') : 'Nenhuma cliente ativa na semana.'
     const criado = await criarAlerta(null, 'resumo', detalhe)
     if (criado) {
       log.push('resumo')

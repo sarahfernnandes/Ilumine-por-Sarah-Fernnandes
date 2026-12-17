@@ -60,7 +60,7 @@ export default function Ficha() {
   if (dados === 'nao-encontrada')
     return (
       <div className="cartao text-center">
-        <p>Paciente não encontrada.</p>
+        <p>Cliente não encontrada.</p>
         <Link to="/painel" className="btn-texto mt-2">Voltar para a lista</Link>
       </div>
     )
@@ -79,7 +79,7 @@ export default function Ficha() {
 
   return (
     <div className="space-y-5">
-      <Link to="/painel" className="text-sm text-suave hover:text-texto">‹ Pacientes</Link>
+      <Link to="/painel" className="text-sm text-suave hover:text-texto">‹ Clientes</Link>
 
       {alertasDela.length > 0 && (
         <section className="cartao border-vermelho/40 bg-vermelho/5">
@@ -230,7 +230,7 @@ function Ajustes({ paciente, padrao, aoSalvar }: { paciente: Paciente; padrao: n
 
   return (
     <section className="cartao space-y-4">
-      <h2 className="text-xl font-semibold">Ajustes desta paciente</h2>
+      <h2 className="text-xl font-semibold">Ajustes desta cliente</h2>
       <div>
         <label className="rotulo" htmlFor="meta">Transformação desejada</label>
         <textarea id="meta" className="campo min-h-20" placeholder="Ex.: conseguir me posicionar no meu relacionamento sem explodir nem me calar"
@@ -310,8 +310,8 @@ function NotasPrivadas({ paciente, notas, aoSalvar }: { paciente: Paciente; nota
   return (
     <section className="cartao space-y-3">
       <h2 className="text-xl font-semibold">Notas privadas</h2>
-      <p className="text-sm text-suave">🔒 Só você vê. A paciente nunca tem acesso.</p>
-      <textarea className="campo min-h-28" placeholder="Anotações da sessão…" value={texto} onChange={(e) => setTexto(e.target.value)} />
+      <p className="text-sm text-suave">🔒 Só você vê. A cliente nunca tem acesso.</p>
+      <textarea className="campo min-h-28" placeholder="Anotações do encontro…" value={texto} onChange={(e) => setTexto(e.target.value)} />
       {estado === 'erro' && <Aviso>Não foi possível salvar. Tente de novo.</Aviso>}
       <button className="btn-principal" onClick={salvar} disabled={!texto.trim() || estado === 'salvando'}>
         {estado === 'salvando' ? 'Salvando…' : 'Salvar nota'}
@@ -368,7 +368,7 @@ function ZonaDeCuidado({ paciente, aoMudar }: { paciente: Paciente; aoMudar: () 
       {erro && <Aviso>{erro}</Aviso>}
       <div className="flex flex-wrap gap-2">
         <button className="btn-secundario" onClick={() => setConfirmarArquivo(true)} disabled={ocupado}>
-          {paciente.archived ? 'Reativar paciente' : 'Arquivar paciente'}
+          {paciente.archived ? 'Reativar cliente' : 'Arquivar cliente'}
         </button>
         <button className="btn-secundario border-vermelho/50 text-vermelho" onClick={() => setConfirmarExclusao(true)} disabled={ocupado}>
           Excluir com todos os dados

@@ -27,7 +27,7 @@ export default async (req: Request) => {
   if (corpo.tipo === 'ajuda') {
     await criarAlerta(paciente.id, 'ajuda')
     if (config.notify_help) {
-      await enviarPush({ corpo: textoDoAlerta('ajuda', nome), url: `/painel/paciente/${paciente.id}`, tag: `ajuda-${paciente.id}` })
+      await enviarPush({ corpo: textoDoAlerta('ajuda', nome), url: `/painel/cliente/${paciente.id}`, tag: `ajuda-${paciente.id}` })
     }
     return json({ ok: true })
   }
@@ -40,7 +40,7 @@ export default async (req: Request) => {
     if (!briga || briga.reaction_size !== 5 || !recente) return erro('Registro não confere.', 400)
     const criado = await criarAlerta(paciente.id, 'reacao5')
     if (criado && config.notify_reaction5) {
-      await enviarPush({ corpo: textoDoAlerta('reacao5', nome), url: `/painel/paciente/${paciente.id}`, tag: `reacao5-${paciente.id}` })
+      await enviarPush({ corpo: textoDoAlerta('reacao5', nome), url: `/painel/cliente/${paciente.id}`, tag: `reacao5-${paciente.id}` })
     }
     return json({ ok: true })
   }

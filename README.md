@@ -2,8 +2,8 @@
 
 App do método Ilumine, da Sarah Fernandes: do desconforto emocional à transformação da vida. São 8 semanas em 3 pilares (Iluminar, Ancorar, Sustentar) e depois a Continuidade.
 
-- **Pacientes** usam o app pelo celular (endereço `/app`): check-in diário, registro de desconforto, jornada das 8 semanas, evolução com o Registro de Evidências e selos.
-- **A Sarah** usa o painel (endereço `/painel`): acompanha as pacientes, escreve recados e notas e recebe avisos no celular.
+- **Clientes** usam o app pelo celular (endereço `/app`): check-in diário, registro de desconforto, jornada das 8 semanas, evolução com o Registro de Evidências e selos.
+- **A Sarah** usa o painel (endereço `/painel`): acompanha as clientes, escreve recados e notas e recebe avisos no celular.
 
 ---
 
@@ -104,7 +104,7 @@ As notificações no celular precisam de um par de chaves (pública e privada). 
    | `THERAPIST_EMAIL` | seu e-mail |
 
 5. Clique em **Deploy**. Em 1 ou 2 minutos aparece o endereço do site (ex.: `ilumine-sarah.netlify.app`). Em **Domain management** você pode trocar o nome ou usar um domínio próprio.
-6. Clique em **Make public**, para que as pacientes consigam abrir o site sem conta na Netlify. O login por código continua protegendo os dados.
+6. Clique em **Make public**, para que as clientes consigam abrir o site sem conta na Netlify. O login por código continua protegendo os dados.
 7. Volte ao Supabase, abra **Autenticação › Configuração de URL** e coloque o endereço do site em **URL do site**. Salve.
 
 > Sempre que mudar uma variável na Netlify, abra **Deploys › Trigger deploy › Deploy site** para ela valer.
@@ -116,14 +116,14 @@ As notificações no celular precisam de um par de chaves (pública e privada). 
    - iPhone (Safari): botão **Compartilhar › Adicionar à Tela de Início**.
    - Android (Chrome): menu **⋮ › Instalar app**.
 3. Abra o Ilumine **pelo ícone** e toque em **Ativar notificações neste aparelho**. No iPhone, isso só funciona aberto pelo ícone.
-4. Em **Cadastrar paciente**, coloque nome, e-mail e data de início.
-5. Envie o endereço do site para a paciente. Ela entra com o e-mail dela, aceita o termo e começa.
+4. Em **Cadastrar cliente**, coloque nome, e-mail e data de início.
+5. Envie o endereço do site para a cliente. Ela entra com o e-mail dela, aceita o termo e começa.
 
 ---
 
 ## Como funciona
 
-### Para a paciente
+### Para a cliente
 - **Início:** nível com barra de pontos de luz, sequência de dias, "Minha transformação" (o texto que você escreve na ficha dela), check-in de hoje (3 toques), cartão da semana, recado da Sarah e "Registrar um desconforto".
 - **Registro de desconforto:** "Qual ação me aproxima do que desejo viver?". Onde aconteceu, o que aconteceu, o que sentiu, onde sentiu no corpo, intensidade (1 a 5), pensamento, resposta automática, se experimentou uma resposta diferente e o que fez (ou o que faria).
 - **Jornada:** as 8 semanas nos 3 pilares e, ao final, a Continuidade (30 dias de suporte).
@@ -151,7 +151,7 @@ Quando uma atualização do app pedir mudança no banco, faça no Supabase, em *
 
 O `atualizacao-metodo.sql` troca o texto das 8 semanas pelo do método novo. Se você tinha editado alguma semana em **Configurações**, ela volta para o texto novo e pode ser editada de novo.
 
-Na ficha de cada paciente, preencha **Transformação desejada** e o **Ponto de partida** (quantas respostas no automático ela tem por semana).
+Na ficha de cada cliente, preencha **Transformação desejada** e o **Ponto de partida** (quantas respostas no automático ela tem por semana).
 
 ---
 
@@ -175,11 +175,11 @@ npm run dev            # abre em http://localhost:5173
 ```
 supabase/schema.sql          banco de dados completo (tabelas, regras de acesso, semanas)
 supabase/atualizacao-metodo.sql  atualização para o método novo (semanas e selos)
-src/pages/app/               telas da paciente
+src/pages/app/               telas da cliente
 src/pages/painel/            painel da terapeuta
 src/lib/progresso.ts         regras do método: semanas, pontos, níveis, selos, status
 src/sw.ts                    service worker (notificações)
 netlify/functions/           cadastrar-paciente, excluir-paciente, alerta, verificacao-diaria
 ```
 
-**Segurança:** a chave `service_role` e a chave privada das notificações ficam só nas variáveis da Netlify e no `.env` do computador, que nunca vai para o GitHub. As regras de acesso do banco garantem que cada paciente veja só os próprios dados e nunca veja notas privadas nem alertas.
+**Segurança:** a chave `service_role` e a chave privada das notificações ficam só nas variáveis da Netlify e no `.env` do computador, que nunca vai para o GitHub. As regras de acesso do banco garantem que cada cliente veja só os próprios dados e nunca veja notas privadas nem alertas.

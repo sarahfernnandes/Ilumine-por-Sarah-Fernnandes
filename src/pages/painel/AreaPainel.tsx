@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/auth'
 import { textoDoAlerta } from '../../lib/alertas'
@@ -64,7 +64,8 @@ export default function AreaPainel() {
         <main className="px-4 pt-4 sm:px-6">
           <Routes>
             <Route index element={<Lista />} />
-            <Route path="paciente/:id" element={<Ficha />} />
+            <Route path="cliente/:id" element={<Ficha />} />
+            <Route path="paciente/:id" element={<RedirecionarFicha />} />
             <Route path="cadastrar" element={<Cadastrar />} />
             <Route path="configuracoes" element={<Configuracoes />} />
           </Routes>
@@ -90,8 +91,8 @@ function Topo() {
         </div>
       </div>
       <nav className="flex gap-1 overflow-x-auto px-3 pb-2 sm:px-5">
-        <NavLink to="/painel" end className={link}>Pacientes</NavLink>
-        <NavLink to="/painel/cadastrar" className={link}>Cadastrar paciente</NavLink>
+        <NavLink to="/painel" end className={link}>Clientes</NavLink>
+        <NavLink to="/painel/cadastrar" className={link}>Cadastrar cliente</NavLink>
         <NavLink to="/painel/configuracoes" className={link}>Configurações</NavLink>
       </nav>
     </header>
@@ -111,7 +112,7 @@ function Sininho() {
     return () => document.removeEventListener('mousedown', fora)
   }, [aberto])
 
-  const nome = (id: string | null) => pacientes.find((p) => p.id === id)?.name.split(' ')[0] ?? 'Paciente'
+  const nome = (id: string | null) => pacientes.find((p) => p.id === id)?.name.split(' ')[0] ?? 'Cliente'
 
   return (
     <div className="relative" ref={caixa}>
@@ -137,7 +138,7 @@ function Sininho() {
             <ul className="max-h-[60vh] divide-y divide-linha overflow-y-auto">
               {alertas.map((a) => (
                 <li key={a.id} className="flex items-start gap-3 px-4 py-3">
-                  <button className="flex-1 text-left" onClick={() => { setAberto(false); navegar(a.patient_id ? `/painel/paciente/${a.patient_id}` : '/painel') }}>
+                  <button className="flex-1 text-left" onClick={() => { setAberto(false); navegar(a.patient_id ? `/painel/cliente/${a.patient_id}` : '/painel') }}>
                     <p className={`text-sm font-medium ${a.type === 'ajuda' || a.type === 'reacao5' ? 'text-vermelho' : ''}`}>
                       {textoDoAlerta(a.type, nome(a.patient_id))}
                     </p>
@@ -155,4 +156,10 @@ function Sininho() {
       )}
     </div>
   )
+}
+
+/** Endereço antigo da ficha (de avisos já enviados) leva para o novo. */
+function RedirecionarFicha() {
+  const { id } = useParams()
+  return <Navigate to={`/painel/cliente/${id}`} replace />
 }

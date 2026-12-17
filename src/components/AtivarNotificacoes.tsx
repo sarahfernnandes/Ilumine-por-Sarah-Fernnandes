@@ -36,7 +36,7 @@ export default function AtivarNotificacoes({ compacto = false }: { compacto?: bo
         <p className="mt-1 text-sm text-verde">✓ Notificações ativas neste aparelho.</p>
       ) : (
         <>
-          <p className="mt-1 text-sm text-suave">Receba um aviso quando uma paciente pedir ajuda ou precisar de atenção.</p>
+          <p className="mt-1 text-sm text-suave">Receba um aviso quando uma cliente pedir ajuda ou precisar de atenção.</p>
           <p className={`mt-2 text-sm ${iphoneForaDoIcone ? 'font-medium text-ambar-forte' : 'text-suave'}`}>
             No iPhone: primeiro adicione o Ilumine à tela de início (botão Compartilhar, depois “Adicionar à Tela de Início”) e abra o painel por esse ícone. Só então ative.
           </p>

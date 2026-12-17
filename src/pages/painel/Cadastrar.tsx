@@ -17,7 +17,7 @@ export default function Cadastrar() {
   async function enviar(e: FormEvent) {
     e.preventDefault()
     setErro('')
-    if (!nome.trim()) return setErro('Escreva o nome da paciente.')
+    if (!nome.trim()) return setErro('Escreva o nome da cliente.')
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setErro('Confira o e-mail.')
     if (!inicio) return setErro('Escolha a data de início.')
     setEnviando(true)
@@ -35,11 +35,11 @@ export default function Cadastrar() {
 
   return (
     <div className="mx-auto max-w-lg space-y-5">
-      <h1 className="text-3xl font-semibold">Cadastrar paciente</h1>
+      <h1 className="text-3xl font-semibold">Cadastrar cliente</h1>
       {criada && (
         <Aviso tipo="ok">
           {criada.nome} foi cadastrada. Avise que ela já pode entrar no app com o e-mail dela.{' '}
-          <Link className="underline" to={`/painel/paciente/${criada.id}`}>Abrir ficha</Link>
+          <Link className="underline" to={`/painel/cliente/${criada.id}`}>Abrir ficha</Link>
         </Aviso>
       )}
       <form onSubmit={enviar} className="cartao space-y-4">

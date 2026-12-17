@@ -8,7 +8,7 @@ import { Aviso, Carregando } from '../../components/ui'
 type ChaveAviso = 'notify_help' | 'notify_reaction5' | 'notify_no_checkin' | 'notify_low_energy' | 'notify_week_above' | 'notify_weekly_summary'
 
 const AVISOS: { chave: ChaveAviso; rotulo: string }[] = [
-  { chave: 'notify_help', rotulo: 'Paciente pediu ajuda' },
+  { chave: 'notify_help', rotulo: 'Cliente pediu ajuda' },
   { chave: 'notify_reaction5', rotulo: 'Desconforto muito intenso (intensidade 5)' },
   { chave: 'notify_no_checkin', rotulo: '2 dias sem check-in' },
   { chave: 'notify_low_energy', rotulo: '3 dias de energia baixa' },
@@ -60,7 +60,7 @@ export default function Configuracoes() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">As 8 semanas</h2>
-        <p className="text-sm text-suave">O que você mudar aqui aparece no app de todas as pacientes.</p>
+        <p className="text-sm text-suave">O que você mudar aqui aparece no app de todas as clientes.</p>
         <div className="grid gap-4 lg:grid-cols-2">
           {semanas.map((s) => <EditarSemana key={s.number} semana={s} />)}
         </div>

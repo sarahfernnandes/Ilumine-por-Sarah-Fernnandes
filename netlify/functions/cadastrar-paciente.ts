@@ -6,7 +6,7 @@ export default async (req: Request) => {
   if (falta) return erro(falta, 500)
 
   const user = await usuarioDoPedido(req)
-  if (!(await eTerapeuta(user))) return erro('Só a terapeuta pode cadastrar pacientes.', 403)
+  if (!(await eTerapeuta(user))) return erro('Só o acesso do painel pode cadastrar clientes.', 403)
 
   let corpo: { name?: string; email?: string; start_date?: string }
   try {
@@ -17,13 +17,13 @@ export default async (req: Request) => {
   const nome = (corpo.name || '').trim()
   const email = (corpo.email || '').trim().toLowerCase()
   const inicio = (corpo.start_date || '').trim()
-  if (!nome) return erro('Escreva o nome da paciente.')
+  if (!nome) return erro('Escreva o nome da cliente.')
   if (!/^\S+@\S+\.\S+$/.test(email)) return erro('Confira o e-mail.')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(inicio) || Number.isNaN(Date.parse(inicio))) return erro('Confira a data de início.')
-  if (email === (await emailDaTerapeuta())) return erro('Esse é o seu e-mail de terapeuta.')
+  if (email === (await emailDaTerapeuta())) return erro('Esse é o seu e-mail de acesso ao painel.')
 
   const { data: existente } = await admin.from('patients').select('id').eq('email', email).maybeSingle()
-  if (existente) return erro('Já existe uma paciente com esse e-mail.', 409)
+  if (existente) return erro('Já existe uma cliente com esse e-mail.', 409)
 
   let id: string | null = null
   let criadaAgora = false
@@ -49,7 +49,7 @@ export default async (req: Request) => {
   if (erroPaciente) {
     console.error('insert patients falhou', erroPaciente)
     if (criadaAgora) await admin.auth.admin.deleteUser(id)
-    return erro('Não foi possível salvar a paciente. Tente de novo.', 500)
+    return erro('Não foi possível salvar a cliente. Tente de novo.', 500)
   }
   return json({ id })
 }

@@ -75,8 +75,8 @@ export default function Lista() {
 
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-semibold">{verArquivadas ? 'Pacientes arquivadas' : 'Pacientes'}</h1>
-          <p className="text-sm text-suave">{linhas.length} {linhas.length === 1 ? 'paciente' : 'pacientes'}</p>
+          <h1 className="text-3xl font-semibold">{verArquivadas ? 'Clientes arquivadas' : 'Clientes'}</h1>
+          <p className="text-sm text-suave">{linhas.length} {linhas.length === 1 ? 'cliente' : 'clientes'}</p>
         </div>
         <button className="btn-texto text-sm" onClick={() => setVerArquivadas(!verArquivadas)}>
           {verArquivadas ? 'Ver ativas' : 'Ver arquivadas'}
@@ -85,14 +85,14 @@ export default function Lista() {
 
       {linhas.length === 0 ? (
         <div className="cartao text-center">
-          <p className="text-suave">{verArquivadas ? 'Nenhuma paciente arquivada.' : 'Nenhuma paciente ainda.'}</p>
-          {!verArquivadas && <Link to="/painel/cadastrar" className="btn-principal mt-4">Cadastrar a primeira paciente</Link>}
+          <p className="text-suave">{verArquivadas ? 'Nenhuma cliente arquivada.' : 'Nenhuma cliente ainda.'}</p>
+          {!verArquivadas && <Link to="/painel/cadastrar" className="btn-principal mt-4">Cadastrar a primeira cliente</Link>}
         </div>
       ) : (
         <ul className="space-y-2">
           {linhas.map(({ p, status, semana, sequencia, ultimo }) => (
             <li key={p.id}>
-              <Link to={`/painel/paciente/${p.id}`} className="cartao flex items-center gap-4 p-4 hover:border-ambar">
+              <Link to={`/painel/cliente/${p.id}`} className="cartao flex items-center gap-4 p-4 hover:border-ambar">
                 <span className={`h-3.5 w-3.5 shrink-0 rounded-full ${CORES[status.cor].ponto}`} aria-hidden="true" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{p.name}</p>
