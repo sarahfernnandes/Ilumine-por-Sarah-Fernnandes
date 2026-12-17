@@ -363,6 +363,13 @@ alter table public.push_subscriptions enable row level security;
 -- Visitantes sem login não acessam nada
 revoke all on all tables in schema public from anon;
 
+-- Quem tem login e o servidor do app precisam de permissão nas tabelas.
+-- (Projetos novos do Supabase podem não dar isso sozinhos. As regras abaixo,
+-- de segurança por linha, continuam decidindo o que cada pessoa vê.)
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+
 -- app_settings: todas leem (duração padrão da prática); só a terapeuta altera
 drop policy if exists "ler configuracoes" on public.app_settings;
 create policy "ler configuracoes" on public.app_settings
