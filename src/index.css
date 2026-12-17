@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fundo: 251 246 238;
+  --cartao: 255 252 246;
+  --texto: 52 40 28;
+  --suave: 120 104 86;
+  --linha: 234 222 203;
+  --ambar: 217 142 4;
+  --ambar-forte: 166 104 0;
+  --ambar-claro: 251 233 196;
+  --verde: 76 140 84;
+  --amarelo: 206 150 20;
+  --vermelho: 190 72 56;
+  --grafico: 184 116 0;
+  --grafico-2: 111 98 87;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: 30 25 20;
+    --cartao: 42 35 28;
+    --texto: 244 235 220;
+    --suave: 186 170 150;
+    --linha: 68 57 45;
+    --ambar: 242 178 51;
+    --ambar-forte: 250 200 100;
+    --ambar-claro: 74 56 24;
+    --verde: 128 190 130;
+    --amarelo: 230 186 80;
+    --vermelho: 236 128 110;
+    --grafico: 192 130 26;
+    --grafico-2: 179 166 150;
+    color-scheme: dark;
+  }
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-fundo text-texto font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { @apply font-titulo; }
+
+@layer components {
+  .cartao { @apply bg-cartao rounded-3xl border border-linha p-5 shadow-sm; }
+  .rotulo { @apply block text-sm font-medium text-suave mb-1.5; }
+  .campo {
+    @apply w-full rounded-2xl border border-linha bg-cartao px-4 py-3.5 text-base text-texto
+           placeholder:text-suave/70 focus:outline-none focus:ring-2 focus:ring-ambar/60;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-base font-semibold
+           transition active:scale-[.98] disabled:opacity-50 disabled:active:scale-100;
+  }
+  .btn-principal { @apply btn bg-ambar text-white shadow-sm hover:bg-ambar-forte dark:text-fundo; }
+  .btn-secundario { @apply btn border border-linha bg-cartao text-texto hover:border-ambar; }
+  .btn-texto { @apply btn px-3 py-2 text-ambar-forte font-medium; }
+  .btn-perigo { @apply btn bg-vermelho text-white dark:text-fundo; }
+}
+
+.brilho {
+  animation: brilho 1.6s ease-in-out infinite alternate;
+}
+@keyframes brilho {
+  from { transform: scale(1); filter: drop-shadow(0 0 0 rgb(var(--ambar) / .0)); }
+  to { transform: scale(1.06); filter: drop-shadow(0 0 22px rgb(var(--ambar) / .6)); }
+}
+.surgir { animation: surgir .35s ease-out both; }
+@keyframes surgir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brilho, .surgir { animation: none; }
+}
